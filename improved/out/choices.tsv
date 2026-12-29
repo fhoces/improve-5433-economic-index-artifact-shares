@@ -1,0 +1,10 @@
+choice	option_used	alternatives_reported	place_in_paper
+file and platform	Claude chat and Cowork file (source claude_ai)	1P API file only as a planted error	report footnotes 3 and 8; data documentation, Source Files
+facet	category overall, hierarchy level 0, metrics artifact_<label>_pct	none	data documentation, Categories and Metrics
+geography	GLOBAL	sum over countries only as a planted error	Figure 2.1 is not by country
+months	unweighted mean of April and May 2026	April only; May only; weights 30 and 31 days; weights 21 and 31 days inside the window	report footnote 8 (window April 10 to June 10, 2026); data documentation (April and May 2026); appendix page 2 (fixed number sampled each hour)
+none label	a label like the others; share with an artifact = 100 minus none	share with an artifact as the sum of the other labels	report footnote 9
+denominator	all conversations, none included	without none (planted error)	report text: "% of conversations"
+share formed from	published percents (two decimals); no counts are posted	none	data documentation, Data Schema
+display names	explanations = explanation_or_answer; documents and reports = document_or_report	none	appendix chapter 2 (artifact prompt)
+match rule	within 4 percent AND rounds half up to the printed integer	none	census project's rule

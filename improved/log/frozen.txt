@@ -1,0 +1,57 @@
+Frozen note, study 5433, "Anthropic Economic Index report: Cadences" (Anthropic, 26 June 2026). BUILD.
+Clock (from date): Tue Dec 29 04:50:23 PST 2026
+
+1. Output and target. Chapter 2, text above Figure 2.1 (web edition; same text in the PDF): "Our classifier identified 93% of Claude
+   conversations as producing an artifact (Figure 2.1). The most common artifacts are explanations (17% of conversations), documents and
+   reports (15%) ...". Three targets: A = share producing an artifact, 93; B = explanations, 17; C = documents and reports, 15.
+   Footnote 9: "None" is the catch-all for conversations with no concrete output, so A = 100 minus the share labelled none.
+   Footnote 8: chapter 2 covers chat and Cowork conversations sampled between April 10 and June 10, 2026.
+
+2. Match rule (brief's words): within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band
+   would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. 93, 17 and 15 are
+   two-digit numbers, so each must lie within 4 percent of its target AND round (half up, to an integer) to it. A number that rounds to
+   the printed one but lies outside the band is a miss. Level: the posted files are the authors' processed data; all three match = 6,
+   any miss = 5 (lead's instruction, improvement answer 55, as 2817). If the files cannot give the numbers: stop and say so.
+
+3. Inputs (on the 4 TB disk, not downloaded; Hugging Face dataset Anthropic/EconomicIndex, commit f2c8dc763ffb71835f6d1a05b76cd4e67351c2a9,
+   folder release_2026_06_26; checked unchanged on 29 Dec 2026, no code file in the folder):
+   - data/aei_claude_ai_2026-06-26.csv  sha256 f974b358bce0e5a8417510c61da4342234cd0de9d9d0b62acf4c6dbcf8ec7b68  (primary)
+   - data/aei_1p_api_2026-06-26.csv     sha256 62197f003e001945ad130c2f26f5e07f3fda45ff41644df91444b04fd524a19f  (planted-error test only)
+   - data_documentation.md              sha256 1a01eeb7d34250b192aa9c906098bea1db971644e6bdb04497d87b7a4ed141a5
+
+4. Choices (primary first; alternatives named now, reported only as diagnostics after the primary result):
+   a. File and platform: aei_claude_ai (source_id claude_ai = Claude chat and Cowork, Free/Pro/Max), as footnotes 3 and 8 say.
+      Alternative: none (1P API is a different surface; used only as a planted error).
+   b. Facet: category_name = overall, hierarchy_level = 0, metric_id = artifact_<label>_pct, one row per label and month.
+      Labels: B = artifact_explanation_or_answer_pct; C = artifact_document_or_report_pct; none = artifact_none_pct.
+      Alternative facets (diagnostic): none planned; the overall facet is the one that matches "share of Claude conversations".
+   c. Geography: geo_id = GLOBAL, geo_level = global (the figure is not by country).
+   d. Months: the files hold April 2026 (2026-04-01 to 2026-05-01) and May 2026 (2026-05-01 to 2026-06-01). The figure's window is
+      April 10 to June 10, 2026, so it is not the files' months: the files miss April 1-9 is extra and June 1-10 is absent.
+      Primary: the unweighted mean of the April and May values (each month's published percent counts once).
+      Reason: no count of conversations is posted; the appendix says a fixed number of conversations is sampled every hour, so the
+      two months carry about equal samples (720 and 744 hours); equal weights are the plain reading.
+      Alternatives (diagnostic): April only; May only; weights by hours in the month (30, 31 days); weights by days of the month inside
+      the figure window (April 21 days, May 31 days).
+   e. "None": a label like any other in the files. A = 100 minus the (two-month mean of) artifact_none_pct. B and C are read as
+      published, with all conversations (none included) as the denominator, as the text says "% of conversations".
+      Alternative (diagnostic): A as the sum of all non-none labels (differs from 100 minus none only by rounding of the posted values).
+   f. Share formed from the published percents (values rounded to two decimals in the files); no counts exist. Final shares rounded
+      half up to integers only for the rounding part of the match rule; the band test uses the unrounded share.
+   g. Display names: "explanations" = explanation_or_answer, "documents and reports" = document_or_report (appendix chapter 2 lists the
+      labels; the report maps them to display names).
+
+5. Checks and tests that must fail (planted errors, run on the real files after the primary):
+   - P1 wrong denominator: B and C renormalised over conversations with an artifact (divide by 1 - none share); A then = 100. Must fail A.
+   - P2 wrong platform: same chain on aei_1p_api. Expected to fail A (the appendix prints 16 percent none on 1P API).
+   - P3 wrong geography: summing the overall artifact shares over all countries instead of reading GLOBAL (a wrong aggregation): must
+     fail at least one target (sums far above 100).
+   - Structural checks: exactly one GLOBAL overall value per label per month; 32 labels per month; labels sum to about 100 in each month
+     (within 0.5 points, rounding of posted values).
+
+6. What I had seen before freezing: the report text and footnotes 8 and 9; the appendix (artifact prompt; its sentence that none is
+   7 percent on chat and Cowork against 16 percent on 1P API); the data documentation; the column header and a count of artifact rows
+   by month, geography level, category and hierarchy level in the claude_ai file (no value printed). No value of any artifact metric
+   has been seen. The full wiki page of the scoring has not been opened.
+
+Added Tue Dec 29 04:50:26 PST 2026: wording fix of 4d only, no change of choice. Read 4d as: the files include April 1-9, which the figure's window leaves out, and lack June 1-10, which the window includes.

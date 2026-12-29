@@ -1,0 +1,29 @@
+primary	conversations with an artifact	ours 93.21	printed 93	within 4% True	rounds True	PASSED
+primary	explanations	ours 16.66	printed 17	within 4% True	rounds True	PASSED
+primary	documents and reports	ours 14.66	printed 15	within 4% True	rounds True	PASSED
+april_only (diagnostic)	conversations with an artifact	ours 92.94	printed 93	within 4% True	rounds True	match
+april_only (diagnostic)	explanations	ours 16.64	printed 17	within 4% True	rounds True	match
+april_only (diagnostic)	documents and reports	ours 14.42	printed 15	within 4% True	rounds False	miss
+may_only (diagnostic)	conversations with an artifact	ours 93.48	printed 93	within 4% True	rounds True	match
+may_only (diagnostic)	explanations	ours 16.68	printed 17	within 4% True	rounds True	match
+may_only (diagnostic)	documents and reports	ours 14.91	printed 15	within 4% True	rounds True	match
+hours_in_month_30_31 (diagnostic)	conversations with an artifact	ours 93.21	printed 93	within 4% True	rounds True	match
+hours_in_month_30_31 (diagnostic)	explanations	ours 16.66	printed 17	within 4% True	rounds True	match
+hours_in_month_30_31 (diagnostic)	documents and reports	ours 14.67	printed 15	within 4% True	rounds True	match
+days_inside_window_21_31 (diagnostic)	conversations with an artifact	ours 93.26	printed 93	within 4% True	rounds True	match
+days_inside_window_21_31 (diagnostic)	explanations	ours 16.66	printed 17	within 4% True	rounds True	match
+days_inside_window_21_31 (diagnostic)	documents and reports	ours 14.71	printed 15	within 4% True	rounds True	match
+A_as_sum_of_non_none (diagnostic)	conversations with an artifact	ours 93.23	printed 93	within 4% True	rounds True	match
+P1_without_none_in_denominator (planted error)	conversations with an artifact	ours 100.00	printed 93	within 4% False	rounds False	miss
+P1_without_none_in_denominator (planted error)	explanations	ours 17.87	printed 17	within 4% False	rounds False	miss
+P1_without_none_in_denominator (planted error)	documents and reports	ours 15.73	printed 15	within 4% False	rounds False	miss
+P2_1p_api_platform (planted error)	conversations with an artifact	ours 84.14	printed 93	within 4% False	rounds False	miss
+P2_1p_api_platform (planted error)	explanations	ours 8.09	printed 17	within 4% False	rounds False	miss
+P2_1p_api_platform (planted error)	documents and reports	ours 5.79	printed 15	within 4% False	rounds False	miss
+P3_sum_over_countries (planted error)	conversations with an artifact	ours -666.14	printed 93	within 4% False	rounds False	miss
+P3_sum_over_countries (planted error)	explanations	ours 1968.61	printed 17	within 4% False	rounds False	miss
+P3_sum_over_countries (planted error)	documents and reports	ours 1776.33	printed 15	within 4% False	rounds False	miss
+P1_without_none_in_denominator: planted error caught (at least one target missed): PASSED
+P2_1p_api_platform: planted error caught (at least one target missed): PASSED
+P3_sum_over_countries: planted error caught (at least one target missed): PASSED
+ALL THREE PRIMARY MATCH AND ALL PLANTED ERRORS CAUGHT: True

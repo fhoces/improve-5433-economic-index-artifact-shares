@@ -1,0 +1,2 @@
+claude_ai GLOBAL overall 2026-04-01: 32 labels, sum of posted percents 100.02
+claude_ai GLOBAL overall 2026-05-01: 32 labels, sum of posted percents 100.03

@@ -5,14 +5,14 @@
 | Study | Anthropic Economic Index report: Cadences |
 | Authors | Maxim Massenkoff, Eva Lyubich, Szymon Sacher, Zoe Hitzig, Shaoyi Zhang, Ryan Heller and Peter McCrory (Anthropic), 2026 |
 | Version used | The report of 26 June 2026, https://www.anthropic.com/research/economic-index-june-2026-report, with its PDF edition and appendix. Pages below are those of the PDF edition |
-| Census score before | 4 of 7: the authors posted aggregated monthly files of the conversations, with no code that makes the report's results |
-| Census score after | 6 of 7: our code runs from the authors' posted monthly files to the scored output and matches all three printed numbers; marks "our code", "authors' processed data" |
+| Census score before | 3 of 6: the authors posted aggregated monthly files of the conversations, with no code that makes the report's results |
+| Census score after | 5 of 6: our code runs from the authors' posted monthly files to the scored output and matches all three printed numbers; marks "our code", "authors' processed data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks and report), a model made by Anthropic, the publisher of the study, under the census project's improvement protocol |
 | Cost | 3.05 dollars at API list prices: 1.35 for the searches, the code and its checks and 1.70 for the second check and this repository |
 
 ## 1. Summary
-The authors posted monthly shares of conversations by kind of output ("artifact") but no code for this report. This work adds a short program that reads the posted file of Claude chat and Cowork and computes the three numbers the census scored: the share of conversations that produce an artifact, and the shares of explanations and of documents and reports. All three match the printed 93, 17 and 15 percent, so the score rises to 6 of 7: the chain runs from the authors' processed data, not from the conversations, which are private.
+The authors posted monthly shares of conversations by kind of output ("artifact") but no code for this report. This work adds a short program that reads the posted file of Claude chat and Cowork and computes the three numbers the census scored: the share of conversations that produce an artifact, and the shares of explanations and of documents and reports. All three match the printed 93, 17 and 15 percent, so the score rises to 5 of 6: the chain runs from the authors' processed data, not from the conversations, which are private.
 
 ## 2. What the authors published
 - The report, its PDF edition and an appendix with the full prompt of the artifact classifier (appendix, pages 11 to 13).

@@ -6,13 +6,13 @@
 | Authors | Maxim Massenkoff, Eva Lyubich, Szymon Sacher, Zoe Hitzig, Shaoyi Zhang, Ryan Heller and Peter McCrory (Anthropic), 2026 |
 | Version used | The report of 26 June 2026, https://www.anthropic.com/research/economic-index-june-2026-report, with its PDF edition and appendix. Pages below are those of the PDF edition |
 | Census score before | 3 of 6: the authors posted aggregated monthly files of the conversations, with no code that makes the report's results |
-| Census score after | 5 of 6: our code runs from the authors' posted monthly files to the scored output and matches all three printed numbers; marks "our code", "authors' processed data" |
+| Census score after | 3 of 6 since 31 December 2026: the average of two monthly shares that the authors posted is arithmetic on finished results, not a run on data; marks "our code", "authors' processed data". Before that date: 5 of 6: our code runs from the authors' posted monthly files to the scored output and matches all three printed numbers; marks "our code", "authors' processed data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks and report), a model made by Anthropic, the publisher of the study, under the census project's improvement protocol |
 | Cost | 3.05 dollars at API list prices: 1.35 for the searches, the code and its checks and 1.70 for the second check and this repository |
 
 ## 1. Summary
-The authors posted monthly shares of conversations by kind of output ("artifact") but no code for this report. This work adds a short program that reads the posted file of Claude chat and Cowork and computes the three numbers the census scored: the share of conversations that produce an artifact, and the shares of explanations and of documents and reports. All three match the printed 93, 17 and 15 percent, so the score rises to 5 of 6: the chain runs from the authors' processed data, not from the conversations, which are private.
+The authors posted monthly shares of conversations by kind of output ("artifact") but no code for this report. This work adds a short program that reads the posted file of Claude chat and Cowork and computes the three numbers the census scored: the share of conversations that produce an artifact, and the shares of explanations and of documents and reports. All three match the printed 93, 17 and 15 percent, so the score rose to 5 of 6 until 31 December 2026. It is 3 of 6 since, as published, because the code averages shares that the authors had already computed. The conversations are private.
 
 ## 2. What the authors published
 - The report, its PDF edition and an appendix with the full prompt of the artifact classifier (appendix, pages 11 to 13).
@@ -55,3 +55,9 @@ Python 3 with its standard library only. From the repository folder:
 ## Note of 29 December 2026: the 10 percent match rule
 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 5 of 6, does not change.
+
+## Note of 31 December 2026: the level of the study
+
+Some levels of the census changed on this date, after a second assessment of its studies. Nothing in the code or the results of this repository changed. The level with this improvement went from 5 to 3, the level of the study as published: the average of two monthly shares that the authors posted is arithmetic on finished results, not a run on data. The improvement no longer raises the level. It adds code that anyone can run to get the three printed shares from the posted files. The three shares still match the printed 93, 17 and 15. What the repository adds is the code itself: which rows and months of the posted files give the printed numbers, and a check of them. The working notes (`improved/log/` and `improved/wiki-section.md`) keep the levels of their date, on the scale of 1 to 7 used until 29 December 2026.
+
+31 December 2026: as published 3 of 6, unchanged; with this improvement 5 to 3 of 6.
